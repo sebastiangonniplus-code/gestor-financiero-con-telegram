@@ -47,7 +47,7 @@ class DatabaseConnection():
                     id_budget INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
                     category TEXT NOT NULL,
                     monthly_limit NUMERIC(12,2) NOT NULL CHECK (monthly_limit > 0),
-                    period TEXT NOT NULL
+                    period TEXT NOT NULL,
                     CONSTRAINT uq_budgets_category_period UNIQUE (category, period)
                 );
                 CREATE INDEX IF NOT EXISTS idx_budgets_period ON budgets (period);
